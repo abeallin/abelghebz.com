@@ -154,11 +154,12 @@ test("Arena includes the Angular rebuild, the Bedrock AI chat and the 250 pages 
   for (const t of ["Angular", "AWS Bedrock"]) assert.ok(arena.stack.includes(t), t);
 });
 
-test("Arena's AI chat says who uses it and what it saves", () => {
+test("Arena's AI assistant explains how it was grounded, evaluated and adopted", () => {
   const arena = experience.find((e) => e.company === "Arena Entertainment");
-  assert.match(arena.outcome, /AI conversational assistant on AWS Bedrock/);
-  assert.match(arena.outcome, /Slack and Jira/);
-  assert.match(arena.outcome, /200\+ team members/);
+  assert.match(arena.outcome, /AI assistant on AWS Bedrock/);
+  assert.match(arena.outcome, /OpenAPI spec/);
+  assert.match(arena.outcome, /100 real questions from Slack, Jira and email/);
+  assert.match(arena.outcome, /used by 200 people/);
 });
 
 test("the worked-with row names the companies Abel worked for, not their clients or parents", async () => {
@@ -193,11 +194,12 @@ test("Arena's keyset pagination says what it made possible", () => {
   assert.match(experience.find((e) => e.company === "Arena Entertainment").detail, /keyset pagination, making tables with billions of records retrievable/);
 });
 
-test("Arena's regression-test app: Playwright, Bitbucket PRs to test cases, and an MCP server for Claude", () => {
+test("Arena's regression-testing app: Playwright, MCP server for Claude, Bitbucket PRs to test cases, 250-page rebuild", () => {
   const d = experience.find((e) => e.company === "Arena Entertainment").detail;
-  assert.match(d, /regression-test automation app/);
-  assert.match(d, /traces Bitbucket PRs to create test cases/);
+  assert.match(d, /regression-testing app with Playwright/);
   assert.match(d, /MCP server/);
+  assert.match(d, /trace Bitbucket PRs into test cases/);
+  assert.match(d, /rebuild an admin system of 250 pages/);
 });
 
 test("package.json pins Node to the version CI uses", async () => {
