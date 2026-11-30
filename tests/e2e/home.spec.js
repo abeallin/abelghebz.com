@@ -69,6 +69,7 @@ test.describe("home with JavaScript off", () => {
     await page.goto("/");
     const about = page.locator("#about");
     await expect(about.getByRole("img", { name: "Abel Ghebrezadik" })).toBeVisible();
+    await expect(about.getByRole("img", { name: "Abel Ghebrezadik" })).toHaveAttribute("src", /^\/_img\/me\.\d+\.webp\?v=[0-9a-f]{10}$/);
     await expect(about).toContainText("Languages");
     await expect(about).toContainText("CockroachDB");
     await expect(about).toContainText("Mathematics degree. I've worked");

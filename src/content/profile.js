@@ -4,6 +4,7 @@ import { HIRING_EMAIL } from "./routing.js";
 const versioned = (path, v) => (v ? `${path}?v=${v}` : path);
 const CV_PDF = versioned("/assets/abel_ghebrezadik_cv.pdf", process.env.CV_PDF_VERSION);
 const CV_DOCX = versioned("/assets/abel_ghebrezadik_cv.docx", process.env.CV_DOCX_VERSION);
+const PHOTO = versioned("/me.jpg", process.env.PHOTO_VERSION);
 
 export const profile = {
   name: "Abel Ghebrezadik",
@@ -14,7 +15,7 @@ export const profile = {
   background: "Self-taught developer with a Mathematics degree.",
   cvPath: CV_PDF,
   cvDocxPath: CV_DOCX,
-  photo: "/me.jpg",
+  photo: PHOTO,
   email: HIRING_EMAIL,
   phone: { label: "+44 7527 841324", url: "tel:+447527841324" },
   social: [

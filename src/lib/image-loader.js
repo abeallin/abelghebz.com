@@ -3,7 +3,8 @@
 // names the file. `next dev` has no /_img, so it serves the original.
 export default function imageLoader({ src, width }) {
   if (process.env.NODE_ENV === "development" || !src.startsWith("/")) return src;
-  const dot = src.lastIndexOf(".");
-  const base = dot > src.lastIndexOf("/") ? src.slice(0, dot) : src;
-  return `/_img${base}.${width}.webp`;
+  const [pathname, query] = src.split("?");
+  const dot = pathname.lastIndexOf(".");
+  const base = dot > pathname.lastIndexOf("/") ? pathname.slice(0, dot) : pathname;
+  return `/_img${base}.${width}.webp${query ? `?${query}` : ""}`;
 }

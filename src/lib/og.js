@@ -15,8 +15,9 @@ const PAPER = "#F6F4EF";
 const font = (file) => readFile(path.join(process.cwd(), "src", "fonts", file));
 
 async function dataUri(publicPath) {
-  const buf = await readFile(path.join(process.cwd(), "public", publicPath));
-  const type = publicPath.endsWith(".png") ? "image/png" : "image/jpeg";
+  const clean = publicPath.split("?")[0];
+  const buf = await readFile(path.join(process.cwd(), "public", clean));
+  const type = clean.endsWith(".png") ? "image/png" : "image/jpeg";
   return `data:${type};base64,${buf.toString("base64")}`;
 }
 

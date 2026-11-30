@@ -3,9 +3,9 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { DEVICE_SIZES, IMAGE_SIZES } from "./src/lib/image-widths.mjs";
 
-// The CV's links carry a tag from the file's contents, so any change to the CV changes the link and no browser,
-// phone or proxy can hand back an old copy to someone clicking through from the site.
-const version = (file) => createHash("sha1").update(readFileSync(new URL(`./public/assets/${file}`, import.meta.url))).digest("hex").slice(0, 10);
+// The CV and headshot links carry a tag from each file's contents, so any replacement changes the URL and no
+// browser, phone or CDN edge can hand back a cached copy.
+const version = (file) => createHash("sha1").update(readFileSync(new URL(`./public/${file}`, import.meta.url))).digest("hex").slice(0, 10);
 
 // A static export (decision 0019): every page is built ahead of time, so `npm run build` writes plain files to out/
 // and server.mjs serves them. The www -> apex redirect and the security, cache and CV headers that used to live
@@ -14,8 +14,9 @@ const nextConfig = {
   output: "export",
   poweredByHeader: false,
   env: {
-    CV_PDF_VERSION: version("abel_ghebrezadik_cv.pdf"),
-    CV_DOCX_VERSION: version("abel_ghebrezadik_cv.docx"),
+    CV_PDF_VERSION: version("assets/abel_ghebrezadik_cv.pdf"),
+    CV_DOCX_VERSION: version("assets/abel_ghebrezadik_cv.docx"),
+    PHOTO_VERSION: version("me.jpg"),
   },
   images: {
     // No image server: scripts/build-images.mjs pre-resizes every public image to these widths as WebP, and the
