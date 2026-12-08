@@ -1,0 +1,81 @@
+name: After deploy
+
+# Purges Cloudflare's 24h edge cache for abelghebz.com after every production
+# Railway deploy (and on manual dispatch), then verifies the live pages and
+# their linked stylesheets return HTTP 200.
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: after-deploy
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    name: Purge Cloudflare edge cache
+    if: >-
+      github.event_name == 'workflow_dispatch' || (
+        github.event_name == 'deployment_status' &&
+        github.event.deployment_status.state == 'success' &&
+        github.event.deployment.environment == 'abelghebz.com / production'
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Purge cache and verify live pages and CSS
+        env:
+          CLOUDFLARE_CACHE_API_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_API_TOKEN }}
+          CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+          SITE: https://abelghebz.com
+        run: |
+          set -euo pipefail
+
+          if [ -z "$CLOUDFLARE_CACHE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ZONE_ID" ]; then
+            echo "::error::CLOUDFLARE_CACHE_API_TOKEN or CLOUDFLARE_ZONE_ID is not set; edge cache was NOT purged."
+            exit 1
+          fi
+
+          purge() {
+            resp="$(curl -sS -X POST "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+              -H "Authorization: Bearer ${CLOUDFLARE_CACHE_API_TOKEN}" \
+              -H "Content-Type: application/json" \
+              --data '{"purge_everything":true}')"
+            echo "$resp" | grep -q '"success"[[:space:]]*:[[:space:]]*true' || {
+              echo "::error::Cloudflare cache purge failed: $resp"
+              return 1
+            }
+            echo "Cloudflare cache purged for abelghebz.com"
+          }
+
+          check_page() {
+            local url="$1"
+            local html
+            html="$(curl -fsSL "$url")" || { echo "Failed to fetch $url"; return 1; }
+            local css_paths
+            css_paths="$(printf '%s' "$html" | grep -oE '/_next/static/[^"'\'' ]+\.css' | sort -u || true)"
+            if [ -z "$css_paths" ]; then
+              echo "No stylesheet links found on $url"
+              return 1
+            fi
+            for p in $css_paths; do
+              curl -fsSI "${SITE}${p}" >/dev/null || { echo "Stylesheet 404/error: ${SITE}${p}"; return 1; }
+            done
+            echo "OK: $url"
+          }
+
+          for attempt in 1 2; do
+            purge
+            sleep 10
+            if check_page "${SITE}/" && check_page "${SITE}/work/cabeazy"; then
+              exit 0
+            fi
+            echo "::warning::Live verification failed after purge attempt $attempt"
+          done
+
+          echo "::error::Live pages or stylesheets still failing after two purges"
+          exit 1
