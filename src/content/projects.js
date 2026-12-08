@@ -98,9 +98,9 @@ const raw = [
       { src: "/screenshots/cabeazy-fleet-v3.jpg", caption: "Fleet roster with live availability, daily trips and MOT expiry tracking", ratio: "web" },
       { src: "/screenshots/cabeazy-accounts-v3.jpg", caption: "Corporate account customers with credit limits and owed balances", ratio: "web" },
       { src: "/screenshots/cabeazy-statement-v3.jpg", caption: "Month-end corporate account statement with PDF and CSV export", ratio: "web" },
-      { src: "/screenshots/cabeazy-home-v3.jpg", caption: "cabeazy.com: private hire from the office to the ride", ratio: "web" },
+      { src: "/screenshots/cabeazy-home-v4.jpg", caption: "cabeazy.com: private hire from the office to the ride", ratio: "web" },
       { src: "/screenshots/cabeazy-offices-v3.jpg", caption: "cabeazy.com for cab offices: everything an office runs on, in one system", ratio: "web" },
-      { src: "/screenshots/cabeazy-drivers-v3.jpg", caption: "cabeazy.com for drivers: 0% commission, £5 per day driven", ratio: "web" },
+      { src: "/screenshots/cabeazy-drivers-v4.jpg", caption: "cabeazy.com for drivers: 0% commission, £5 per day driven", ratio: "web" },
       { src: "/screenshots/cabeazy-passengers-v3.jpg", caption: "cabeazy.com for passengers: fixed upfront fares with live tracking", ratio: "web" },
     ],
     problem:
