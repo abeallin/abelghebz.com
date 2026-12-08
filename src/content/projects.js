@@ -81,13 +81,13 @@ const raw = [
       steps: [
         { src: "/screenshots/cabeazy-passenger-home-v3.jpg", caption: "Set pickup on the live London map" },
         { src: "/screenshots/cabeazy-passenger-choose-v3.jpg", caption: "Pick a cab with a fixed price" },
-        { src: "/screenshots/cabeazy-driver-offer-v3.jpg", caption: "Driver sees the fare and accepts" },
+        { src: "/screenshots/cabeazy-driver-offer-v4.jpg", caption: "Driver sees the fare and accepts" },
         { src: "/screenshots/cabeazy-passenger-trip-v3.jpg", caption: "Follow the live route to drop-off" },
       ],
     },
     screens: [
       { src: "/screenshots/cabeazy-passenger-choose-v3.jpg", caption: "Passenger app: fixed-price quotes across Standard, Comfort and XL", ratio: "phone" },
-      { src: "/screenshots/cabeazy-driver-offer-v3.jpg", caption: "Driver app: upfront fare offer with route preview and countdown", ratio: "phone" },
+      { src: "/screenshots/cabeazy-driver-offer-v4.jpg", caption: "Driver app: upfront fare offer with route preview and countdown", ratio: "phone" },
       { src: "/screenshots/cabeazy-passenger-home-v3.jpg", caption: "Passenger app: live London Mapbox map and pickup search", ratio: "phone" },
       { src: "/screenshots/cabeazy-passenger-where-to-v3.jpg", caption: "Passenger app: pickup and destination search with saved places", ratio: "phone" },
       { src: "/screenshots/cabeazy-passenger-trip-v3.jpg", caption: "Passenger app: live trip tracking, vehicle details, call and SOS", ratio: "phone" },
