@@ -29,7 +29,8 @@ asking for `/.env` and `/wp-login.php`.
    `.html` and `index.html` lookup, the 404 page, and 404 for anything outside `out/`. It also maps the dotted prefetch
    names the client asks for (`__next.work.$d$slug.__PAGE__.txt`) to the folders the export writes them in.
 4. **Tests run against `server.mjs`.** Playwright's web server is `node server.mjs`, the same command Railway runs
-   (`npm start`), so the headers and redirect tests check what is served. `tests/e2e/static-server.spec.js` covers the
+   (`npm start`, which is `exec node server.mjs` so that Railway's SIGTERM reaches the server and a sleep exits 0;
+   `exec` needs a Unix shell, so on Windows run `node server.mjs`), so the headers and redirect tests check what is served. `tests/e2e/static-server.spec.js` covers the
    404 page, scanner and traversal paths, methods, cache headers, ETags, and that every srcset width exists.
 
 ## Consequences
