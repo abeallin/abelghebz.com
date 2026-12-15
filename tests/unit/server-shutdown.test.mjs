@@ -15,7 +15,9 @@ test(
   { skip: process.platform === "win32" && "SIGTERM cannot be handled on Windows; CI runs this on Linux" },
   async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "static-root-"));
-    const child = spawn(process.execPath, ["server.mjs"], {
+    // Through `npm start`, as Railway runs it. npm runs the script with `sh -c` and passes the SIGTERM to that
+    // shell: started directly, node exited 0 while the shell above it still died by the signal (15 Dec 2026).
+    const child = spawn("npm", ["start", "--silent"], {
       cwd: path.resolve(import.meta.dirname, "../.."),
       env: { ...process.env, PORT: "0", STATIC_ROOT: root },
       stdio: ["ignore", "pipe", "inherit"],
