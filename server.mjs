@@ -150,7 +150,7 @@ if (import.meta.main ?? process.argv[1] === import.meta.filename) {
     console.error(`server: ${ROOT} is missing; run npm run build first`);
     process.exit(1);
   }
-  http
+  const server = http
     .createServer((req, res) => {
       try {
         handle(req, res);
@@ -161,4 +161,15 @@ if (import.meta.main ?? process.argv[1] === import.meta.filename) {
       }
     })
     .listen(PORT, () => console.log(`static site on :${PORT} from ${ROOT}`));
+
+  // Railway sleeps the idle site with SIGTERM. Dying by the signal made npm report the start command as failed,
+  // and Railway emailed "Deployment crashed" for every sleep (15 Dec 2026). Stop taking connections, let the
+  // responses in flight finish, and exit 0; an idle keep-alive connection cannot hold it open past a second.
+  const stop = () => {
+    server.close(() => process.exit(0));
+    server.closeIdleConnections();
+    setTimeout(() => process.exit(0), 1000).unref();
+  };
+  process.once("SIGTERM", stop);
+  process.once("SIGINT", stop);
 }
