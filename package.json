@@ -14,7 +14,7 @@
     "prebuild": "npm run fonts",
     "build": "next build",
     "postbuild": "node scripts/build-images.mjs",
-    "start": "node server.mjs",
+    "start": "exec node server.mjs",
     "lint": "eslint .",
     "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
     "test:e2e": "playwright test",
