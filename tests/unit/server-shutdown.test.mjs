@@ -12,7 +12,7 @@ import path from "node:path";
 // which is what CI and Railway both use.
 test(
   "a SIGTERM closes the server and exits 0, so a sleep is not reported as a crash",
-  { skip: process.platform === "win32" && "SIGTERM cannot be handled on Windows; CI runs this on Linux" },
+  { skip: process.platform === "win32" && "SIGTERM cannot be handled on Windows; CI runs this on Linux", timeout: 15000 },
   async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "static-root-"));
     // Through `npm start`, as Railway runs it. npm runs the script with `sh -c` and passes the SIGTERM to that
@@ -26,6 +26,8 @@ test(
       child.stdout.on("data", (d) => String(d).includes("static site on") && resolve());
       child.on("exit", (code) => reject(new Error(`server exited early with ${code}`)));
     });
+    // Let go of the pipe: if the shell dies and leaves node running, an open pipe would hang the test run.
+    child.stdout.destroy();
     const exited = new Promise((resolve) => child.on("exit", (code, signal) => resolve({ code, signal })));
     child.kill("SIGTERM");
     assert.deepEqual(await exited, { code: 0, signal: null });
