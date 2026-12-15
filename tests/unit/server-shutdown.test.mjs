@@ -20,7 +20,7 @@ test(
     const child = spawn("npm", ["start", "--silent"], {
       cwd: path.resolve(import.meta.dirname, "../.."),
       env: { ...process.env, PORT: "0", STATIC_ROOT: root },
-      stdio: ["ignore", "pipe", "inherit"],
+      stdio: ["ignore", "pipe", "ignore"],
     });
     await new Promise((resolve, reject) => {
       child.stdout.on("data", (d) => String(d).includes("static site on") && resolve());
